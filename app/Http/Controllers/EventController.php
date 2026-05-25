@@ -26,4 +26,15 @@ class EventController extends Controller
 
         return view('events.index', compact('events'));
     }
+
+    public function update(Event $event)
+    {
+        $event->update([
+            'name' => request('name')
+        ]);
+
+        return response()->json([
+            'message' => 'Evento actualizado'
+        ], 200);
+    }
 }
