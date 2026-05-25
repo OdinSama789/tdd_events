@@ -8,3 +8,4 @@ Route::get('/', function () {
 });
 
 Route::post('/events', [EventController::class, 'store']);
+Route::get('/events',[EventController::class,'index']);

@@ -19,4 +19,11 @@ class EventController extends Controller
 
         return redirect('/');
     }
+
+    public function index()
+    {
+        $events = Event::all();
+
+        return view('events.index', compact('events'));
+    }
 }
