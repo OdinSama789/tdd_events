@@ -3,11 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Event;
 
 class EventController extends Controller
 {
     public function store()
     {
-    return redirect('/');
+        Event::create([
+            'name'=>'Evento Winner',
+            'feature'=>'imagen.jpg',
+            'date'=>'2026-05-25',
+            'time'=>'10:00',
+            'location'=>'Abancay'
+        ]);
+
+        return redirect('/');
     }
 }

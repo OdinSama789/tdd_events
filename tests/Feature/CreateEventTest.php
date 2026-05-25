@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CreateEventTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_can_create_event(): void
     {
         $response = $this->post('/events',[
@@ -17,5 +20,9 @@ class CreateEventTest extends TestCase
         ]);
 
         $response->assertStatus(302);
+
+        $this->assertDatabaseHas('events',[
+            'name'=>'Evento Winner'
+        ]);
     }
 }
