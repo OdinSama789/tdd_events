@@ -10,3 +10,4 @@ Route::get('/', function () {
 Route::post('/events', [EventController::class, 'store']);
 Route::get('/events',[EventController::class,'index']);
 Route::put('/events/{event}', [EventController::class, 'update']);
+Route::delete('/events/{event}', [EventController::class, 'destroy']);

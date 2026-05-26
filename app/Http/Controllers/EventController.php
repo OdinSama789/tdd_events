@@ -37,4 +37,10 @@ class EventController extends Controller
             'message' => 'Evento actualizado'
         ], 200);
     }
+    public function destroy(Event $event)
+    {
+        $event->delete();
+
+        return response()->noContent();
+    }
 }
